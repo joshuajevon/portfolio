@@ -24,7 +24,7 @@ const About = () => {
                         <Fade left >
                             <div className="description">
                                 <p>
-                                    Welcome to my Portofolio Website! My name is Joshua Jevon Irawan, and I am a passionate computer science student at Binus University. Throughout my academic journey and organizational experiences, I have developed a diverse skill set in various areas of computer science. I take pride in my ability to work effectively within a team and have earned a reputation for being a trustworthy and dependable individual.
+                                    Welcome to my Portofolio Website! My name is Joshua Jevon Irawan, IT professional with a Computer Science background and hands-on experience at Bank Central Asia (BCA), specializing in software development, enterprise system integration, and operational automation. Skilled in developing APIs, web and Android applications, with experience integrating enterprise communication platforms and SDKs. Proficient in Express.js, Vue Js, React Js, Spring Boot, JavaScript, PostgreSQL, and PostGIS, with practical experience in Jenkins-based CI/CD, system monitoring, and technical troubleshooting. Adaptable and analytical, with strong problem-solving skills and the ability to collaborate across teams to deliver effective solutions.
                                 </p>
                                 <br/>
                                 <p>

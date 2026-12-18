@@ -52,63 +52,83 @@ const Experience = () => {
                             className="swiper-container"
                         >
                             <SwiperSlide>
-                                <img src={bcaExp2} alt="" />
-                                <div className="content-left">
-                                    <h3>PT. Bank Central Asia TBK (BCA)</h3>
-                                    <h4>Application Developer Intern</h4>
+                                <div className="experience-image">
+                                    <img src={bcaExp2} alt="" />
+                                    <div className="experience-caption">
+                                        <h3>PT. Bank Central Asia TBK (BCA)</h3>
+                                        <h4>Application Developer Intern</h4>
+                                    </div>
                                 </div>
-                                <img src={bcaExp} alt="" />
-                                <div className="content-right">
-                                    <h3>PT. Bank Central Asia TBK (BCA)</h3>
-                                    <h4>Feb 2024 - Present</h4>
-                                </div>
-                            </SwiperSlide>
-                            <SwiperSlide>
-                                <img src={bnccExp2} alt="" />
-                                <div className="content-left">
-                                    <h3>Bina Nusantara Computer Club (BNCC)</h3>
-                                    <h4>Activist & RnD Staff 34</h4>
-                                </div>
-                                <img src={bnccExp} alt="" />
-                                <div className="content-right">
-                                    <h3>Bina Nusantara Computer Club (BNCC)</h3>
-                                    <h4>Oct 2021 - Feb 2024</h4>
+                                <div className="experience-image">
+                                    <img src={bcaExp} alt="" />
+                                    <div className="experience-caption">
+                                        <h3>PT. Bank Central Asia TBK (BCA)</h3>
+                                        <h4>Feb 2024 - May 2025</h4>
+                                    </div>
                                 </div>
                             </SwiperSlide>
                             <SwiperSlide>
-                                <img src={freelance2} alt="" />
-                                <div className="content-left">
-                                    <h3>Webcreativs</h3>
-                                    <h4>Freelance Software House</h4>
+                                <div className="experience-image">
+                                    <img src={bnccExp2} alt="" />
+                                    <div className="experience-caption">
+                                        <h3>Bina Nusantara Computer Club (BNCC)</h3>
+                                        <h4>Activist & RnD Staff 34</h4>
+                                    </div>
                                 </div>
-                                <img src={freelance} alt="" />
-                                <div className="content-right">
-                                    <h3>Webcreativs</h3>
-                                    <h4>May 2023 - Feb 2024</h4>
-                                </div>
-                            </SwiperSlide>
-                            <SwiperSlide>
-                                <img src={prae} alt="" />
-                                <div className="content-left">
-                                    <h3>Back-End Tutor BNCC (Praetorian)</h3>
-                                    <h4>Back-End Laravel</h4>
-                                </div>
-                                <img src={prae2} alt="" />
-                                <div className="content-right">
-                                    <h3>Back-End Tutor BNCC (Praetorian)</h3>
-                                    <h4>Nov 2022 - Mar 2023</h4>
+                                <div className="experience-image">
+                                    <img src={bnccExp} alt="" />
+                                    <div className="experience-caption">
+                                        <h3>Bina Nusantara Computer Club (BNCC)</h3>
+                                        <h4>Oct 2021 - Feb 2024</h4>
+                                    </div>
                                 </div>
                             </SwiperSlide>
                             <SwiperSlide>
-                                <img src={tvkomExp2} alt="" />
-                                <div className="content-left">
-                                    <h3>TV Komunitas RegPac (TVKOM)</h3>
-                                    <h4>Secretary & Videographer</h4>
+                                <div className="experience-image">
+                                    <img src={freelance2} alt="" />
+                                    <div className="experience-caption">
+                                        <h3>Webcreativs</h3>
+                                        <h4>Freelance Software House</h4>
+                                    </div>
                                 </div>
-                                <img src={tvkomExp} alt="" />
-                                <div className="content-right">
-                                    <h3>TV Komunitas RegPac (TVKOM)</h3>
-                                    <h4>Oct 2018 - Jan 2021</h4>
+                                <div className="experience-image">
+                                    <img src={freelance} alt="" />
+                                    <div className="experience-caption">
+                                        <h3>Webcreativs</h3>
+                                        <h4>May 2023 - Feb 2024</h4>
+                                    </div>
+                                </div>
+                            </SwiperSlide>
+                            <SwiperSlide>
+                                <div className="experience-image">
+                                    <img src={prae} alt="" />
+                                    <div className="experience-caption">
+                                        <h3>Back-End Tutor BNCC (Praetorian)</h3>
+                                        <h4>Back-End Laravel</h4>
+                                    </div>
+                                </div>
+                                <div className="experience-image">
+                                    <img src={prae2} alt="" />
+                                    <div className="experience-caption">
+                                        <h3>Back-End Tutor BNCC (Praetorian)</h3>
+                                        <h4>Nov 2022 - Mar 2023</h4>
+                                    </div>
+                                </div>
+                            </SwiperSlide>
+                            <SwiperSlide>
+                                <div className="experience-image">
+                                    <img src={tvkomExp2} alt="" />
+                                    <div className="experience-caption">
+                                        <h3>TV Komunitas RegPac (TVKOM)</h3>
+                                        <h4>Secretary & Videographer</h4>
+                                    </div>
+                                </div>
+                                <div className="experience-image">
+                                    <img src={tvkomExp} alt="" />
+                                    <div className="experience-caption">
+                                        <h3>TV Komunitas RegPac (TVKOM)</h3>
+                                        <h4>Oct 2018 - Jan 2021</h4>
+                                    </div>
                                 </div>
                             </SwiperSlide>
                     
