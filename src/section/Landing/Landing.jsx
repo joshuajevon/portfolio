@@ -74,7 +74,7 @@ const Landing = () => {
                 </div>
                 <Fade bottom top-distance="10%">
                     <div className="landing-bottom">
-                        <Button image={cv} text="See My CV" link="https://drive.google.com/file/d/1UZ9Knyjuy8VgljE0GMAV2DV3yC4gqnEz/view?usp=sharing"/>
+                        <Button image={cv} text="See My CV" link="https://drive.google.com/file/d/1AkUA34dEdaTmZuPyXnD8nGEVV7bh095S/view?usp=sharing"/>
                         <p>For more details, please <br/> visit my linkedin...</p>
                     </div>
                 </Fade>
