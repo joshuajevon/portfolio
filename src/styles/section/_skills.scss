@@ -43,37 +43,41 @@
     display: flex;
     flex-direction: row;
     gap: 3rem;
-    width: 100%;
-    animation: slideRight 35s linear infinite;
+    width: max-content;
+    flex: 0 0 auto;
+    animation: skillSlideRight 35s linear infinite;
 }
 
 .slide-show2{
     display: flex;
     flex-direction: row ;
     gap: 3rem;
-    width: 100%;
-    animation: slideLeft 35s linear infinite;
+    width: max-content;
+    flex: 0 0 auto;
+    animation: skillSlideLeft 35s linear infinite;
 }
 
 .slide-show1 img, .slide-show2 img{
     margin: 0;
+    width: 180px;
+    flex: 0 0 auto;
 }
 
-@keyframes slideLeft {
-    0% {
-      transform: translateX(105%);
+@keyframes skillSlideRight {
+    from {
+        transform: translateX(-100%);
     }
-    100% {
-      transform: translateX(-150%);
+    to {
+        transform: translateX(100vw);
     }
-  }
+}
 
-@keyframes slideRight {
-    0% {
-      transform: translateX(-150%);
+@keyframes skillSlideLeft {
+    from {
+        transform: translateX(100vw);
     }
-    100% {
-      transform: translateX(100%);
+    to {
+        transform: translateX(-100%);
     }
 }
 
@@ -88,24 +92,6 @@
 
     .slide-show1 img, .slide-show2 img{
         width: 150px;
-    }
-
-    @keyframes slideLeft {
-        0% {
-          transform: translateX(100%);
-        }
-        100% {
-          transform: translateX(-165%);
-        }
-      }
-    
-    @keyframes slideRight {
-        0% {
-          transform: translateX(-165%);
-        }
-        100% {
-          transform: translateX(100%);
-        }
     }
 
 }
@@ -132,24 +118,6 @@
         width: 150px;
     }
 
-    @keyframes slideLeft {
-        0% {
-          transform: translateX(100%);
-        }
-        100% {
-          transform: translateX(-185%);
-        }
-      }
-    
-    @keyframes slideRight {
-        0% {
-          transform: translateX(-185%);
-        }
-        100% {
-          transform: translateX(100%);
-        }
-    }
-
 }
 
 @media screen and (max-width: $medium) {
@@ -174,23 +142,6 @@
         width: 130px;
       }
       
-      @keyframes slideLeft {
-        0% {
-          transform: translateX(100%);
-        }
-        100% {
-          transform: translateX(-200%);
-        }
-      }
-    
-      @keyframes slideRight {
-        0% {
-          transform: translateX(-200%);
-        }
-        100% {
-          transform: translateX(100%);
-        }
-      }
     }
     @media screen and (max-width: $smedium) {
       .skills-title h1{
@@ -230,23 +181,6 @@
         width: 110px;
     }
 
-    @keyframes slideLeft {
-        0% {
-          transform: translateX(105%);
-        }
-        100% {
-          transform: translateX(-305%);
-        }
-      }
-    
-    @keyframes slideRight {
-        0% {
-          transform: translateX(-310%);
-        }
-        100% {
-          transform: translateX(100%);
-        }
-    }
 }
 
 @media screen and (max-width: $small) {  
@@ -258,21 +192,4 @@
         width: 22px;
     }
 
-    @keyframes slideLeft {
-        0% {
-          transform: translateX(105%);
-        }
-        100% {
-          transform: translateX(-330%);
-        }
-      }
-    
-    @keyframes slideRight {
-        0% {
-          transform: translateX(-330%);
-        }
-        100% {
-          transform: translateX(100%);
-        }
-    }
 }
