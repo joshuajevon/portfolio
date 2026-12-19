@@ -26,13 +26,13 @@ const Landing = () => (
                     <div className="landing-description">
                         <p className="landing-eyebrow">SOFTWARE ENGINEERING <span /> SYSTEM INTEGRATION</p>
                         <div className="landing-name">
-                            <h1>I'm Joshua Jevon<span className="landing-name-accent">.</span></h1>
+                            <h1>I'm Joshua Jevon Irawan<span className="landing-name-accent">.</span></h1>
                         </div>
                         <div className="landing-job">
                             <h2>
                                 <Typed
                                     strings={[
-                                        "IT Specialist",
+                                        "IT Specialist @ PT. Bank Central Asia",
                                         "Software Engineer",
                                         "Backend Developer",
                                     ]}
