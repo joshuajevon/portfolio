@@ -1,7 +1,8 @@
-import React, { Component, useState } from 'react';
+import React, { Component } from 'react';
 import "../../styles/components/_navbar.scss";
 import Logo from "../../assets/icon/logo.svg";
 import { Link } from 'react-scroll';
+import { FaBars, FaTimes } from 'react-icons/fa';
 
 class Navbar extends Component{
     state = { clicked: false, prevScrollY: 0, isHidden: false, isSlidingIn: true };
@@ -15,7 +16,7 @@ class Navbar extends Component{
     }
 
     handleScroll = () => {
-      const { prevScrollY, isSlidingIn } = this.state;
+      const { prevScrollY } = this.state;
       const currentScrollY = window.scrollY;
 
       if (currentScrollY > prevScrollY) {
@@ -28,7 +29,7 @@ class Navbar extends Component{
     };  
 
     handleClick = () => {
-      this.setState({clicked: !this.state.clicked})
+      this.setState((state) => ({ clicked: !state.clicked }));
     }
 
     handleMenuItemClick = () => {
@@ -37,64 +38,65 @@ class Navbar extends Component{
 
     render(){
       const { clicked, isHidden, isSlidingIn } = this.state;
-      const iconClass = clicked ? 'times' : 'bars';
 
       return (
-        <nav className={`${isHidden ? 'hidden' : ''} ${isSlidingIn ? 'sliding-in' : ''}`}>
-          <a href="/">
-            <img src={Logo} alt="" />
-          </a>
-          <div className="">
-            <ul id='navbar' className={clicked ? "#navbar active" : "#navbar"}>
+        <>
+          <nav className={`site-navbar ${isHidden ? 'hidden' : ''} ${isSlidingIn ? 'sliding-in' : ''} ${clicked ? 'menu-open' : ''}`}>
+            <a className="navbar-brand" href="/" aria-label="Go to home">
+              <img src={Logo} alt="" />
+            </a>
+            <ul id="navbar" className={`nav-links${clicked ? ' active' : ''}`}>
               <li>
-                <a href="">
-                  <Link to="landing" spy={true} smooth={true} offset={-50} duration={500} onClick={this.handleMenuItemClick}>
-                    Home
-                  </Link> 
-                </a>
+                <Link to="landing" spy={true} smooth={true} offset={-50} duration={500} onClick={this.handleMenuItemClick}>
+                  Home
+                </Link>
               </li>
               <li>
-                <a href="">
-                  <Link to="about" spy={true} smooth={true} offset={0} duration={500} onClick={this.handleMenuItemClick}>
-                    About
-                  </Link> 
-                </a>
+                <Link to="about" spy={true} smooth={true} offset={0} duration={500} onClick={this.handleMenuItemClick}>
+                  About
+                </Link>
               </li>
               <li>
-                <a href="">
-                  <Link to="skills" spy={true} smooth={true} offset={-50} duration={500} onClick={this.handleMenuItemClick}>
-                    Skills
-                  </Link> 
-                </a>
+                <Link to="skills" spy={true} smooth={true} offset={-50} duration={500} onClick={this.handleMenuItemClick}>
+                  Skills
+                </Link>
               </li>
               <li>
-                <a href="">
-                  <Link to="projects" spy={true} smooth={true} offset={-50} duration={500} onClick={this.handleMenuItemClick}>
-                    Projects
-                  </Link> 
-                </a>
+                <Link to="projects" spy={true} smooth={true} offset={-50} duration={500} onClick={this.handleMenuItemClick}>
+                  Projects
+                </Link>
               </li>
               <li>
-                <a href="">
-                  <Link to="experience" spy={true} smooth={true} offset={30} duration={500} onClick={this.handleMenuItemClick}>
-                    Experiences
-                  </Link>
-                </a>
+                <Link to="experience" spy={true} smooth={true} offset={30} duration={500} onClick={this.handleMenuItemClick}>
+                  Experiences
+                </Link>
               </li>
               <li>
-                <a href="">
-                  <Link to="contact" spy={true} smooth={true} offset={50} duration={500} onClick={this.handleMenuItemClick}>
-                    Contact
-                  </Link> 
-                </a>
+                <Link to="contact" spy={true} smooth={true} offset={50} duration={500} onClick={this.handleMenuItemClick}>
+                  Contact
+                </Link>
               </li>
             </ul>
-          </div>
-
-          <div id="mobile" onClick={this.handleClick}>
-            <i id='bar' className={`fas fa-${iconClass}`}></i>
-          </div>
-        </nav>
+            <button
+              className="menu-toggle"
+              type="button"
+              aria-label={clicked ? "Close navigation menu" : "Open navigation menu"}
+              aria-expanded={clicked}
+              aria-controls="navbar"
+              onClick={this.handleClick}
+            >
+              {clicked ? <FaTimes aria-hidden="true" /> : <FaBars aria-hidden="true" />}
+            </button>
+          </nav>
+          {clicked && (
+            <button
+              className="nav-backdrop"
+              type="button"
+              aria-label="Close navigation menu"
+              onClick={this.handleMenuItemClick}
+            />
+          )}
+        </>
       );
     };
   }
