@@ -1,264 +1,307 @@
 @import '/src/styles/color/colors';
 @import '/src/styles/responsive/responsive';
 
-body{
-    font-family: 'Poppins';
+.about-page {
+    box-sizing: border-box;
+    padding: clamp(3.5rem, 7vw, 6.5rem) clamp(1rem, 5vw, 4rem);
+    background: $white;
 }
 
-.about-page{
-    padding: 50px;
-    background-color: $white;
-    z-index: 2;
+.about-container {
+    width: 100%;
+    max-width: 1120px;
+    margin: 0 auto;
+}
+
+.about-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 1.75rem;
+}
+
+.about-title {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.about-title > img {
+    width: clamp(2.75rem, 5vw, 4rem);
+    height: auto;
     margin: 0;
 }
 
-.about-container{
+.about-eyebrow,
+.about-note span {
+    margin: 0 0 0.3rem;
+    color: $dark-blue;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+}
+
+.about-title h1 {
+    margin: 0;
+    color: $black;
+    font-size: clamp(2rem, 4.5vw, 3.5rem);
+    line-height: 1.08;
+}
+
+.about-title h1 span {
+    color: $light-blue;
+}
+
+.about-fan {
+    width: clamp(3.5rem, 7vw, 5.5rem);
+    height: auto;
+    margin: 0;
+    opacity: 0.72;
+    animation: about-spin 2s linear infinite;
+}
+
+.about-card {
+    display: grid;
+    grid-template-columns: minmax(0, 1.35fr) minmax(250px, 0.8fr);
+    align-items: center;
+    gap: clamp(2rem, 5vw, 4.5rem);
+    padding: clamp(1.75rem, 5vw, 4rem);
+    overflow: hidden;
+    border: 1px solid rgba(17, 35, 54, 0.08);
+    border-radius: 1.75rem;
+    background: linear-gradient(135deg, #ffffff 35%, #f3f8ff 100%);
+    box-shadow: 0 1.25rem 3rem rgba(17, 35, 54, 0.1);
+}
+
+.about-copy {
+    min-width: 0;
+}
+
+.about-copy p {
+    margin: 0 0 1rem;
+    color: rgba(17, 35, 54, 0.72);
+    font-size: clamp(0.92rem, 1.25vw, 1.02rem);
+    line-height: 1.8;
+}
+
+.about-copy .about-lead {
+    margin-bottom: 1.15rem;
+    color: $black;
+    font-size: clamp(1.15rem, 1.8vw, 1.45rem);
+    font-weight: 600;
+    line-height: 1.55;
+}
+
+.about-skills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.55rem;
+    margin: 1.5rem 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+.about-skills li {
+    padding: 0.45rem 0.75rem;
+    border: 1px solid rgba(67, 127, 199, 0.16);
+    border-radius: 999px;
+    background: rgba(109, 175, 254, 0.1);
+    color: $dark-blue;
+    font-size: 0.78rem;
+    font-weight: 600;
+}
+
+.about-visual {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 330px;
+    padding: 1.5rem 0 2.5rem;
+}
+
+.about-portrait {
+    display: grid;
+    place-items: center;
+    width: min(100%, 300px);
+    aspect-ratio: 1;
+    overflow: hidden;
+    border: 1px solid rgba(67, 127, 199, 0.12);
+    border-radius: 50%;
+    background: radial-gradient(circle at 50% 35%, #ffffff 0, #e8f3ff 72%);
+    box-shadow: 0 1rem 2.5rem rgba(67, 127, 199, 0.14);
+}
+
+.about-portrait img {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    object-fit: contain;
+}
+
+.about-code {
+    position: absolute;
+    top: 0.75rem;
+    right: 0;
+    display: grid;
+    place-items: center;
+    width: 4.5rem;
+    height: 4.5rem;
+    border: 1px solid rgba(17, 35, 54, 0.08);
+    border-radius: 1.25rem;
+    background: $white;
+    box-shadow: 0 0.75rem 1.75rem rgba(17, 35, 54, 0.1);
+    animation: about-float 3s ease-in-out infinite;
+}
+
+.about-code img {
+    width: 2.5rem;
+    height: 2.5rem;
+    margin: 0;
+}
+
+.about-note {
+    position: absolute;
+    right: 0;
+    bottom: 0;
     display: flex;
     flex-direction: column;
+    gap: 0.25rem;
+    width: min(100%, 17rem);
+    padding: 1rem 1.1rem;
+    border: 1px solid rgba(17, 35, 54, 0.08);
+    border-radius: 1rem;
+    background: $white;
+    box-shadow: 0 0.75rem 1.75rem rgba(17, 35, 54, 0.1);
 }
 
-.about-container .about-top{
-    display: flex;
-    flex-direction: row;
-    justify-content: space-between;
-}
-
-.about-top .title{
-    display: flex;
-    flex-direction: row;
-    align-items: center;
-}
-
-.about-top .right img{
+.about-note span {
     margin: 0;
+    font-size: 0.62rem;
 }
 
-.title h1{
-    font-size: 64px;
+.about-note strong {
     color: $black;
-    margin: 0;
+    font-size: 0.9rem;
+    line-height: 1.4;
 }
 
-@keyframes right {
-    0% {
-      transform: rotate(0deg);
-    }
-    100% {
-      transform: rotate(360deg);
+@keyframes about-spin {
+    to {
+        transform: rotate(360deg);
     }
 }
-  
-.right {
-    animation: right 2s linear infinite; /* Adjust the animation duration as needed */
-}
 
-.about-mid{
-    display: flex;
-    flex-direction: row;
-    align-items: center;
-    margin-top: 60px;
-    margin-left: 150px;
-    margin-right: 150px;
-    gap: 2rem;
-}
-
-.about-mid img{
-    margin: 0;
-}
-
-.about-mid .description p{
-    text-align: justify;
-    font-size: 18px;
-}
-
-.about-bottom{
-    position: relative;
-    margin-top: 10px;
-    animation: moveUpDown 3s ease-in-out infinite;
-}
-
-.about-bottom img{
-    margin: 0;
-}
-
-@keyframes moveUpDown {
-    0%, 100% {
-        transform: translateY(0); /* The element starts and ends at its original position */
-    }
+@keyframes about-float {
     50% {
-        transform: translateY(-20px); /* The element moves up 20px at the midpoint of the animation */
+        transform: translateY(-12px);
     }
 }
 
-@media screen and (max-width: $extra) {
-    
-    .title h1{
-        font-size: 64px;
-    }
-    
-    .title img{
-        width: 70px;
-    }
-    
-    .right img{
-        width: 120px;
-    }
-
-    .about-mid{
-        display: flex;
-        flex-direction: column-reverse;
-        justify-content: center;
-        align-items: center;
-        margin-left: 130px;
-        margin-right: 130px
-    }
-
-    .about-mid img{
-        width: 400px;
-    }
-
-    .about-bottom img{
-        width: 170px;
-    }
-}
-
-@media screen and (max-width: $large) {
-    
-    .title h1{
-        font-size: 50px;
-    }
-    
-    .title img{
-        width: 70px;
-    }
-    
-    .right img{
-        width: 120px;
-    }
-
-    .about-mid{
-        display: flex;
-        flex-direction: column-reverse;
-        justify-content: center;
-        align-items: center;
-        margin-left: 100px;
-        margin-right: 100px
-    }
-
-    .about-mid img{
-        width: 400px;
-    }
-
-    .about-bottom img{
-        width: 170px;
-    }
-}
-
-@media screen and (max-width: $slarge) {
-    
-    .title h1{
-        font-size: 46px;
-    }
-    
-    .title img{
-        width: 60px;
+@media (prefers-reduced-motion: reduce) {
+    .about-fan,
+    .about-code {
+        animation: none;
     }
 }
 
 @media screen and (max-width: $medium) {
-    .title h1{
-        font-size: 42px;
-    }
-    
-    .title img{
-        width: 55px;
-    }
-    
-    .right img{
-        width: 110px;
+    .about-page {
+        padding-top: 3.5rem;
+        padding-bottom: 3.5rem;
     }
 
-    .about-mid{
-        margin-left: 90px;
-        margin-right: 90px
+    .about-card {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 1rem;
+        padding: clamp(1.5rem, 5vw, 2.5rem);
     }
 
-    .about-mid img{
-        width: 300px;
+    .about-visual {
+        min-height: 290px;
+        padding-right: 1rem;
     }
 
-    .about-mid .description p{
-        font-size: 16px
-    }
-}
-
-@media screen and (max-width: $smedium) {
-    .title h1{
-        font-size: 36px;
-    }
-    
-    .title img{
-        width: 55px;
-    }
-    
-    .right img{
-        width: 90px;
-    }
-
-    .about-mid{
-        margin-left: 50px;
-        margin-right: 50px
-    }
-
-    .about-mid .description p{
-        font-size: 15px
+    .about-portrait {
+        width: min(65vw, 270px);
     }
 }
 
 @media screen and (max-width: $bsmall) {
-    .title h1{
-        font-size: 26px;
-    }
-    
-    .title img{
-        width: 43px;
-    }
-    
-    .right img{
-        width: 85px;
+    .about-page {
+        padding: 2.75rem 0.85rem;
     }
 
-    .about-mid{
-        margin-top: 20px;
-        margin-left: 5px;
-        margin-right: 5px
+    .about-top {
+        margin-bottom: 1.15rem;
     }
 
-    .about-mid .description p{
-        font-size: 14px
-    }
-}
-
-@media screen and (max-width: $small) {
-    .title h1{
-        font-size: 22px;
-    }
-    
-    .title img{
-        width: 40px;
-    }
-    
-    .right img{
-        width: 70px;
+    .about-title {
+        gap: 0.7rem;
     }
 
-    .about-mid{
-        margin-top: 20px;
-        margin-left: 5px;
-        margin-right: 5px
+    .about-eyebrow {
+        font-size: 0.62rem;
     }
 
-    .about-mid .description p{
-        font-size: 13px
+    .about-fan {
+        width: 3rem;
+    }
+
+    .about-card {
+        gap: 0.5rem;
+        padding: 1.2rem;
+        border-radius: 1.2rem;
+    }
+
+    .about-copy p {
+        font-size: 0.88rem;
+        line-height: 1.7;
+    }
+
+    .about-copy .about-lead {
+        font-size: 1.08rem;
+    }
+
+    .about-skills {
+        gap: 0.4rem;
+        margin-top: 1.1rem;
+    }
+
+    .about-skills li {
+        padding: 0.4rem 0.65rem;
+        font-size: 0.72rem;
+    }
+
+    .about-visual {
+        min-height: 250px;
+        padding: 1rem 0.5rem 2.25rem;
+    }
+
+    .about-portrait {
+        width: min(68vw, 220px);
+    }
+
+    .about-code {
+        top: 0;
+        right: 0.25rem;
+        width: 3.5rem;
+        height: 3.5rem;
+        border-radius: 1rem;
+    }
+
+    .about-code img {
+        width: 2rem;
+        height: 2rem;
+    }
+
+    .about-note {
+        right: 0;
+        width: min(100%, 14rem);
+        padding: 0.75rem 0.85rem;
+    }
+
+    .about-note strong {
+        font-size: 0.8rem;
     }
 }
