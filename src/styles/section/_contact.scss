@@ -21,11 +21,12 @@
     width: clamp(2rem, 4vw, 3.25rem);
     height: auto;
     margin: 0;
+    filter: brightness(0) invert(1);
 }
 
 .contact-title h1 {
     margin: 0;
-    color: $black;
+    color: var(--page-text);
     font-size: clamp(2rem, 4vw, 3.5rem);
 }
 
@@ -36,10 +37,10 @@
     max-width: 1080px;
     margin-top: 1.75rem;
     overflow: hidden;
-    border: 1px solid rgba(17, 35, 54, 0.08);
+    border: 1px solid var(--page-border);
     border-radius: 1.5rem;
-    background: $white;
-    box-shadow: 0 1.25rem 3rem rgba(17, 35, 54, 0.13);
+    background: var(--page-bg-raised);
+    box-shadow: 0 1.25rem 3rem rgba(0, 0, 0, 0.28);
 }
 
 .contact-intro {
@@ -48,7 +49,9 @@
     align-items: flex-start;
     gap: 1rem;
     padding: clamp(1.75rem, 4vw, 3rem);
-    background: linear-gradient(145deg, $light-blue, $dark-blue);
+    background:
+        radial-gradient(circle at 100% 0, rgba(99, 213, 255, 0.14), transparent 40%),
+        linear-gradient(145deg, #10243A, #0A1726);
     color: $white;
 }
 
@@ -89,7 +92,7 @@
     gap: 0.8rem;
     min-width: 0;
     padding: 0.7rem;
-    border: 1px solid rgba(255, 255, 255, 0.2);
+    border: 1px solid var(--page-border);
     border-radius: 0.9rem;
     color: $white;
     text-decoration: none;
@@ -97,8 +100,8 @@
 }
 
 .contact-detail:hover {
-    border-color: rgba(255, 255, 255, 0.38);
-    background: rgba(255, 255, 255, 0.12);
+    border-color: rgba(99, 213, 255, 0.45);
+    background: rgba(99, 213, 255, 0.08);
     color: $white;
 }
 
@@ -118,7 +121,7 @@
 }
 
 .contact-detail small {
-    color: rgba(255, 255, 255, 0.72);
+    color: var(--page-muted);
     font-size: 0.72rem;
 }
 
@@ -133,7 +136,7 @@
     align-items: center;
     min-width: 0;
     padding: clamp(1.5rem, 4vw, 3rem);
-    background: $white;
+    background: var(--page-bg-raised);
 }
 
 .contact-form {
@@ -147,19 +150,19 @@
 
 .contact-form-heading h2 {
     margin: 0.35rem 0;
-    color: $black;
+    color: var(--page-text);
     font-size: clamp(1.35rem, 2.3vw, 1.8rem);
     line-height: 1.3;
 }
 
 .contact-form-heading p {
     margin: 0;
-    color: rgba(17, 35, 54, 0.65);
+    color: var(--page-muted);
     font-size: 0.9rem;
 }
 
 .contact-form-heading .contact-kicker {
-    color: $dark-blue;
+    color: var(--page-accent);
     opacity: 1;
 }
 
@@ -175,7 +178,7 @@
     flex-direction: column;
     gap: 0.4rem;
     min-width: 0;
-    color: $black;
+    color: var(--page-text);
     font-size: 0.82rem;
     font-weight: 600;
 }
@@ -190,11 +193,11 @@
     width: 100%;
     min-width: 0;
     padding: 0.8rem 0.9rem;
-    border: 1px solid rgba(17, 35, 54, 0.16);
+    border: 1px solid var(--page-border);
     border-radius: 0.75rem;
     outline: none;
-    background: #f8fafc;
-    color: $black;
+    background: var(--page-bg);
+    color: var(--page-text);
     font: inherit;
     font-size: 0.92rem;
     font-weight: 400;
@@ -203,14 +206,14 @@
 
 .contact-field input::placeholder,
 .contact-field textarea::placeholder {
-    color: rgba(17, 35, 54, 0.42);
+    color: rgba(158, 178, 200, 0.64);
 }
 
 .contact-field input:focus,
 .contact-field textarea:focus {
-    border-color: $light-blue;
-    background: $white;
-    box-shadow: 0 0 0 3px rgba(65, 132, 220, 0.14);
+    border-color: var(--page-accent);
+    background: var(--page-bg);
+    box-shadow: 0 0 0 3px rgba(99, 213, 255, 0.14);
 }
 
 .contact-field textarea {

@@ -1,52 +1,74 @@
 @import '/src/styles/color/colors';
 @import '/src/styles/responsive/responsive';
 
-footer{
+footer {
     box-sizing: border-box;
-    padding: clamp(18px, 2.5vw, 30px) 20px;
-    background-color: $black;
-    font-family: 'Montserrat';
     width: 100%;
+    padding: 1.5rem clamp(1.25rem, 5vw, 4rem);
+    border-top: 1px solid var(--page-border);
+    background: var(--page-bg);
 }
 
-.footer-container{
+.footer-container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.footer-text {
     display: flex;
     flex-direction: column;
-    align-items: center;
-    gap: 0.75rem;
+    gap: 0.25rem;
 }
 
-.footer-text{
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    gap: 0.35rem;
-}
-
-.footer-container p{
+.footer-container p {
     margin: 0;
-    color: $white-snow;
-    font-size: clamp(13px, 1.25vw, 17px);
+    color: var(--page-muted);
+    font-size: 0.78rem;
     line-height: 1.5;
-    text-align: center;
 }
 
 .footer-social-media {
     display: flex;
     align-items: center;
-    justify-content: center;
-    gap: 0.75rem;
+    gap: 0.65rem;
+}
+
+.footer-social-media a {
+    display: grid;
+    place-items: center;
+    width: 2.4rem;
+    height: 2.4rem;
+    border: 1px solid var(--page-border);
+    border-radius: 0.75rem;
+    background: var(--page-bg-raised);
+    transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.footer-social-media a:hover {
+    transform: translateY(-2px);
+    border-color: rgba(99, 213, 255, 0.5);
 }
 
 .footer-social-media img {
     display: block;
-    width: clamp(22px, 2vw, 28px);
-    height: auto;
+    width: 1.45rem;
+    height: 1.45rem;
     margin: 0;
-    transition: transform 0.2s ease;
+    object-fit: contain;
+    filter: brightness(0) invert(1);
 }
 
-.footer-social-media img:hover{
-    transform: scale(1.08);
+@media screen and (max-width: $smedium) {
+    .footer-container {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .footer-text {
+        align-items: center;
+    }
 }

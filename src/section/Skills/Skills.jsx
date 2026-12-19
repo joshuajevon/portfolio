@@ -24,7 +24,7 @@ const Skills = () => {
             <div className="skills-container">
                 <div className="skills-title">
                     <img src={skillsIcon} alt="" />
-                    <h1>My Skills</h1>
+                    <h1>Technologies & Tools</h1>
                 </div>
                 <div className="slide-container">    
                     <div className="slide-show1">

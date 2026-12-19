@@ -6,16 +6,20 @@
     align-items: center;
     gap: 1rem;
     padding: 3rem clamp(1.5rem, 5vw, 5rem);
-    background-color: $light-blue;
+    background: var(--page-bg-raised);
+    border-bottom: 1px solid var(--page-border);
 }
 
 .projects-title img {
     width: 3.25rem;
+    height: auto;
+    margin: 0;
+    filter: brightness(0) invert(1);
 }
 
 .projects-title h1 {
     margin: 0;
-    color: $white;
+    color: var(--page-text);
     font-size: clamp(2rem, 4vw, 4rem);
 }
 
@@ -25,8 +29,9 @@
     align-items: center;
     gap: 3rem;
     padding: 1rem clamp(1rem, 3vw, 3rem) 5rem;
-    background: url('../../assets/image/Background-Project.png') center / cover;
-    background-color: $light-blue;
+    background:
+        radial-gradient(ellipse at 50% 0, rgba(33, 74, 113, 0.26), transparent 55%),
+        var(--page-bg);
 }
 
 .projects-row {
@@ -44,16 +49,16 @@
     height: 100%;
     min-width: 0;
     overflow: hidden;
-    border: 1px solid rgba(17, 35, 54, 0.1);
+    border: 1px solid var(--page-border);
     border-radius: 1.25rem;
-    background: $white;
-    filter: drop-shadow(0 0.6rem 0.8rem rgba(17, 35, 54, 0.16));
-    transition: transform 0.2s ease, filter 0.2s ease;
+    background: var(--page-bg-raised);
+    box-shadow: 0 0.8rem 2rem rgba(0, 0, 0, 0.22);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
 .project-card:hover {
     transform: translateY(-4px);
-    filter: drop-shadow(0 0.8rem 1rem rgba(17, 35, 54, 0.22));
+    box-shadow: 0 1.2rem 2.5rem rgba(0, 0, 0, 0.34);
 }
 
 .project-card-image {
@@ -65,7 +70,7 @@
     overflow: hidden;
     aspect-ratio: 16 / 10;
     border-radius: calc(1.25rem - 1px) calc(1.25rem - 1px) 0 0;
-    background: rgba(17, 35, 54, 0.08);
+    background: var(--page-surface);
 }
 
 .project-card-image > img {
@@ -98,24 +103,24 @@
     padding: 0;
     width: 2.5rem;
     height: 2.5rem;
-    border: 1px solid rgba(0, 0, 0, 0.08);
+    border: 1px solid var(--page-border);
     border-radius: 50%;
-    background: rgba(255, 255, 255, 0.96);
-    color: $black;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+    background: rgba(7, 17, 31, 0.92);
+    color: var(--page-text);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
     transition: transform 0.2s ease, background-color 0.2s ease;
 }
 
 .project-actions a:hover {
     transform: translateY(-2px);
-    background: $white;
+    background: var(--page-surface);
 }
 
 .project-actions svg {
     display: block;
     width: 1.25rem;
     height: 1.25rem;
-    color: $black;
+    color: var(--page-text);
     fill: currentColor;
 }
 
@@ -129,14 +134,14 @@
 
 .project-card-content h2 {
     margin: 0 0 0.6rem;
-    color: $black;
+    color: var(--page-text);
     font-size: 1.2rem;
     line-height: 1.35;
 }
 
 .project-card-content p {
     margin: 0 0 1.25rem;
-    color: rgba(0, 0, 0, 0.72);
+    color: var(--page-muted);
     line-height: 1.55;
 }
 
@@ -159,10 +164,10 @@
 .project-tech li {
     flex: 0 0 auto;
     padding: 0.25rem 0.5rem;
-    border: 1px solid rgba(0, 0, 0, 0.12);
+    border: 1px solid rgba(99, 213, 255, 0.16);
     border-radius: 999px;
-    background: rgba(0, 0, 0, 0.04);
-    color: $black;
+    background: rgba(99, 213, 255, 0.07);
+    color: var(--page-muted);
     font-size: 0.72rem;
     white-space: nowrap;
 }
@@ -172,10 +177,10 @@
     top: 0.75rem;
     right: 0.75rem;
     padding: 0.4rem 0.7rem;
-    border: 1px solid rgba(0, 0, 0, 0.08);
+    border: 1px solid var(--page-border);
     border-radius: 999px;
-    background: rgba(255, 255, 255, 0.96);
-    color: $black;
+    background: rgba(13, 27, 42, 0.96);
+    color: var(--page-text);
     font-size: 0.8rem;
     font-weight: 600;
     box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
@@ -183,10 +188,10 @@
 
 .load-more-btn {
     padding: 0.8rem 1.5rem;
-    border: 0;
+    border: 1px solid var(--page-border);
     border-radius: 999px;
-    background: $white;
-    color: $black;
+    background: var(--page-surface);
+    color: var(--page-text);
     cursor: pointer;
     font: inherit;
     font-weight: 600;
@@ -195,12 +200,12 @@
 
 .load-more-btn:hover {
     transform: translateY(-2px);
-    background: $white-snow;
+    background: rgba(99, 213, 255, 0.12);
 }
 
 .load-more-btn:focus-visible,
 .project-actions a:focus-visible {
-    outline: 3px solid $black;
+    outline: 3px solid var(--page-accent);
     outline-offset: 3px;
 }
 
@@ -212,7 +217,6 @@
 
 @media screen and (max-width: $medium) {
     .projects-content {
-        background-image: url('../../assets/image/Background-Project-Mobile.png');
         padding-right: 0;
         padding-left: 0;
     }

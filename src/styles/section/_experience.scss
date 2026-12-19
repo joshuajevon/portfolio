@@ -1,8 +1,8 @@
 @import '/src/styles/color/colors';
 @import '/src/styles/responsive/responsive';
 
-body {
-    font-family: 'Poppins';
+.experience {
+    background: var(--page-bg);
 }
 
 .experience-container {
@@ -14,7 +14,7 @@ body {
 }
 
 .experience-title {
-    color: $black;
+    color: var(--page-text);
     text-align: center;
     padding: 3rem;
 }
@@ -24,11 +24,20 @@ body {
     flex-direction: row;
     align-items: center;
     gap: 1rem;
-    font-size: 64px;
+    margin: 0;
+    color: var(--page-text);
+    font-size: clamp(2rem, 4vw, 3.5rem);
 }
 
 .experience-title h2{
-    font-size: 20px;
+    margin-top: 0.6rem;
+    color: var(--page-muted);
+    font-size: clamp(0.9rem, 1.5vw, 1.2rem);
+    font-weight: 500;
+}
+
+.experience-title svg {
+    color: var(--page-accent);
 }
 
 .swiper-slide{
@@ -101,7 +110,8 @@ body {
 }
 
 .slider-controler .slider-arrow {
-    background-color: $white;
+    border: 1px solid var(--page-border);
+    background-color: var(--page-surface);
     width: 3.5rem;
     height: 3.5rem;
     border-radius: 50%;
@@ -111,7 +121,7 @@ body {
 }
 
 .slider-controler .slider-arrow {
-  color: $black;
+  color: var(--page-text);
 }
 
 .slider-arrow .arrow{
@@ -131,7 +141,7 @@ body {
 }
 
 .swiper-pagination .swiper-pagination-bullet {
-    background: $black;
+    background: var(--page-accent);
 }
 
 // responsive

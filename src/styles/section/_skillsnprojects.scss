@@ -1,57 +1,38 @@
 @import '/src/styles/color/colors';
 @import '/src/styles/responsive/responsive';
 
-.container{
-    background-image: url('../../assets/image/skillsnprojects.svg');
-    display: flex;
-    flex-direction: row;
-    justify-content: center;
+.skillsnproject {
+    padding: clamp(3rem, 7vw, 5.5rem) clamp(1rem, 5vw, 4rem);
+    background:
+        linear-gradient(90deg, transparent, rgba(99, 213, 255, 0.1), transparent),
+        var(--page-bg-raised);
     text-align: center;
+}
 
-    background-size: cover;
-    background-repeat: no-repeat;
-    height: 24vw;
-    font-size: 64px;
+.skillsnproject-banner {
+    max-width: 760px;
+    margin: 0 auto;
+}
+
+.skillsnproject-banner p {
+    margin: 0 0 0.8rem;
+    color: var(--page-accent);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+}
+
+.skillsnproject-banner h2 {
     margin: 0;
+    color: var(--page-text);
+    font-size: clamp(1.7rem, 4vw, 3rem);
+    line-height: 1.2;
 }
 
-.container h1{
-    font-size: 64px;
-    color: $black;
-}
-
-@media screen and (max-width: $large) {
-    .container h1{
-        font-size: 50px;
-    }
-}
-
-@media screen and (max-width: $slarge) {
-    .container h1{
-        font-size: 46px;
-    }
-}
-
-@media screen and (max-width: $medium) {
-    .container h1{
-        font-size: 42px;
-    }
-}
-
-@media screen and (max-width: $smedium) {
-    .container h1{
-        font-size: 36px;
-    }
-}
-
-@media screen and (max-width: $bsmall) {
-    .container h1{
-        font-size: 26px;
-    }
-}
-
-@media screen and (max-width: $small) {
-    .container h1{
-        font-size: 22px;
-    }
+.skillsnproject-banner span {
+    display: block;
+    margin-top: 0.85rem;
+    color: var(--page-muted);
+    font-size: clamp(0.9rem, 1.5vw, 1.05rem);
+    line-height: 1.6;
 }

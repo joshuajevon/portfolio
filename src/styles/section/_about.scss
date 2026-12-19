@@ -4,7 +4,7 @@
 .about-page {
     box-sizing: border-box;
     padding: clamp(3.5rem, 7vw, 6.5rem) clamp(1rem, 5vw, 4rem);
-    background: $white;
+    background: var(--page-bg);
 }
 
 .about-container {
@@ -30,12 +30,13 @@
     width: clamp(2.75rem, 5vw, 4rem);
     height: auto;
     margin: 0;
+    filter: brightness(0) invert(1);
 }
 
 .about-eyebrow,
 .about-note span {
     margin: 0 0 0.3rem;
-    color: $dark-blue;
+    color: var(--page-accent);
     font-size: 0.72rem;
     font-weight: 700;
     letter-spacing: 0.14em;
@@ -43,13 +44,13 @@
 
 .about-title h1 {
     margin: 0;
-    color: $black;
+    color: var(--page-text);
     font-size: clamp(2rem, 4.5vw, 3.5rem);
     line-height: 1.08;
 }
 
 .about-title h1 span {
-    color: $light-blue;
+    color: var(--page-accent);
 }
 
 .about-fan {
@@ -57,6 +58,7 @@
     height: auto;
     margin: 0;
     opacity: 0.72;
+    filter: brightness(0) invert(1);
     animation: about-spin 2s linear infinite;
 }
 
@@ -67,10 +69,10 @@
     gap: clamp(2rem, 5vw, 4.5rem);
     padding: clamp(1.75rem, 5vw, 4rem);
     overflow: hidden;
-    border: 1px solid rgba(17, 35, 54, 0.08);
+    border: 1px solid var(--page-border);
     border-radius: 1.75rem;
-    background: linear-gradient(135deg, #ffffff 35%, #f3f8ff 100%);
-    box-shadow: 0 1.25rem 3rem rgba(17, 35, 54, 0.1);
+    background: linear-gradient(135deg, var(--page-bg-raised), #10243A);
+    box-shadow: 0 1.25rem 3rem rgba(0, 0, 0, 0.22);
 }
 
 .about-copy {
@@ -79,14 +81,14 @@
 
 .about-copy p {
     margin: 0 0 1rem;
-    color: rgba(17, 35, 54, 0.72);
+    color: var(--page-muted);
     font-size: clamp(0.92rem, 1.25vw, 1.02rem);
     line-height: 1.8;
 }
 
 .about-copy .about-lead {
     margin-bottom: 1.15rem;
-    color: $black;
+    color: var(--page-text);
     font-size: clamp(1.15rem, 1.8vw, 1.45rem);
     font-weight: 600;
     line-height: 1.55;
@@ -103,10 +105,10 @@
 
 .about-skills li {
     padding: 0.45rem 0.75rem;
-    border: 1px solid rgba(67, 127, 199, 0.16);
+    border: 1px solid rgba(99, 213, 255, 0.2);
     border-radius: 999px;
-    background: rgba(109, 175, 254, 0.1);
-    color: $dark-blue;
+    background: rgba(99, 213, 255, 0.08);
+    color: var(--page-accent);
     font-size: 0.78rem;
     font-weight: 600;
 }
@@ -128,8 +130,8 @@
     overflow: hidden;
     border: 1px solid rgba(67, 127, 199, 0.12);
     border-radius: 50%;
-    background: radial-gradient(circle at 50% 35%, #ffffff 0, #e8f3ff 72%);
-    box-shadow: 0 1rem 2.5rem rgba(67, 127, 199, 0.14);
+    background: radial-gradient(circle at 50% 35%, #ffffff 0, #c9e6ff 72%);
+    box-shadow: 0 1rem 2.5rem rgba(0, 0, 0, 0.24);
 }
 
 .about-portrait img {
@@ -147,10 +149,10 @@
     place-items: center;
     width: 4.5rem;
     height: 4.5rem;
-    border: 1px solid rgba(17, 35, 54, 0.08);
+    border: 1px solid var(--page-border);
     border-radius: 1.25rem;
-    background: $white;
-    box-shadow: 0 0.75rem 1.75rem rgba(17, 35, 54, 0.1);
+    background: var(--page-surface);
+    box-shadow: 0 0.75rem 1.75rem rgba(0, 0, 0, 0.24);
     animation: about-float 3s ease-in-out infinite;
 }
 
@@ -158,6 +160,7 @@
     width: 2.5rem;
     height: 2.5rem;
     margin: 0;
+    filter: brightness(0) invert(1);
 }
 
 .about-note {
@@ -169,10 +172,10 @@
     gap: 0.25rem;
     width: min(100%, 17rem);
     padding: 1rem 1.1rem;
-    border: 1px solid rgba(17, 35, 54, 0.08);
+    border: 1px solid var(--page-border);
     border-radius: 1rem;
-    background: $white;
-    box-shadow: 0 0.75rem 1.75rem rgba(17, 35, 54, 0.1);
+    background: var(--page-surface);
+    box-shadow: 0 0.75rem 1.75rem rgba(0, 0, 0, 0.24);
 }
 
 .about-note span {
@@ -181,7 +184,7 @@
 }
 
 .about-note strong {
-    color: $black;
+    color: var(--page-text);
     font-size: 0.9rem;
     line-height: 1.4;
 }

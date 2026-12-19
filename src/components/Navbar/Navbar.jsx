@@ -42,9 +42,18 @@ class Navbar extends Component{
       return (
         <>
           <nav className={`site-navbar ${isHidden ? 'hidden' : ''} ${isSlidingIn ? 'sliding-in' : ''} ${clicked ? 'menu-open' : ''}`}>
-            <a className="navbar-brand" href="/" aria-label="Go to home">
+            <Link
+              className="navbar-brand"
+              to="landing"
+              spy={true}
+              smooth={true}
+              offset={-50}
+              duration={500}
+              onClick={this.handleMenuItemClick}
+              aria-label="Go to home"
+            >
               <img src={Logo} alt="" />
-            </a>
+            </Link>
             <ul id="navbar" className={`nav-links${clicked ? ' active' : ''}`}>
               <li>
                 <Link to="landing" spy={true} smooth={true} offset={-50} duration={500} onClick={this.handleMenuItemClick}>

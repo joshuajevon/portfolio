@@ -1,50 +1,36 @@
 @import '/src/styles/color/colors';
-@import '/src/styles/responsive/responsive';
-
-button{
-    padding: 13px 30px;
-    border-radius: 20px;
-    border: none;
-    font-family: 'Poppins';
-    font-size: 32px;
-    font-weight:700;
-    color: $white-snow;
-    background-color: $light-blue;
-    box-shadow: 0px 4px 4px #42424248;
-    transition: all 0.2s;
-    transform: translateX(0);
-    display: flex;
-    flex-direction: row;
-    align-items: center;
-}
 
 .button-action {
-    box-sizing: border-box;
-    padding: 13px 30px;
-    border: none;
-    border-radius: 20px;
-    background-color: $light-blue;
-    box-shadow: 0px 4px 4px #42424248;
-    color: $white-snow;
-    display: flex;
-    flex-direction: row;
+    display: inline-flex;
     align-items: center;
-    font-family: 'Poppins';
-    font-size: 22px;
+    justify-content: center;
+    gap: 0.65rem;
+    box-sizing: border-box;
+    min-height: 2.9rem;
+    padding: 0.8rem 1.15rem;
+    border: 1px solid rgba(99, 213, 255, 0.35);
+    border-radius: 0.85rem;
+    background: var(--page-accent);
+    box-shadow: 0 0.6rem 1.6rem rgba(51, 166, 218, 0.16);
+    color: #07111F;
+    cursor: pointer;
+    font: inherit;
+    font-size: 0.92rem;
     font-weight: 700;
+    line-height: 1.2;
     text-decoration: none;
-    transform: translateX(0);
-    transition: all 0.2s;
-}
-
-button:hover{
-    background-color: $dark-blue;
-    transform: translateX(5px);
+    transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
 }
 
 .button-action:hover {
-    background-color: $dark-blue;
-    transform: translateX(5px);
+    transform: translateY(-2px);
+    background: #8BE2FF;
+    box-shadow: 0 0.8rem 2rem rgba(51, 166, 218, 0.24);
+}
+
+.button-action:focus-visible {
+    outline: 2px solid var(--page-accent);
+    outline-offset: 4px;
 }
 
 .button-action:disabled {
@@ -53,62 +39,15 @@ button:hover{
     transform: none;
 }
 
-img {
-    margin-left: 16px;
+.button-action img {
+    width: 1rem;
+    height: 1rem;
+    margin: 0;
+    object-fit: contain;
 }
 
-@media screen and (max-width: $large) {
-    button, .button-action {
-        padding: 13px 30px;
-        font-size: 20px;
-    }
-
-    img {
-        width: 25px;
-    }
-}
-
-@media screen and (max-width: $slarge) {
-    button, .button-action {
-        padding: 13px 30px;
-        font-size: 19px;
-    }
-
-    img {
-        width: 23px;
-    }
-}
-
-@media screen and (max-width: $medium) {
-    button, .button-action {
-        padding: 13px 30px;
-        font-size: 18px;
-    }
-
-    img {
-        width: 22px;
-    }
-}
-
-@media screen and (max-width: $smedium) {
-    button, .button-action {
-        padding: 13px 30px;
-        font-size: 17px;
-    }
-
-    img {
-        width: 20px;
-    }
-}
-
-@media screen and (max-width: $small) {
-    button, .button-action {
-        padding: 10px 20px;
-        font-size: 16px;
-        border-radius: 13px;
-    }
-
-    img {
-        width: 17px;
+@media (prefers-reduced-motion: reduce) {
+    .button-action {
+        transition: none;
     }
 }

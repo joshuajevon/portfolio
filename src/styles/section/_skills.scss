@@ -1,66 +1,78 @@
 @import '/src/styles/color/colors';
 @import '/src/styles/responsive/responsive';
 
-.skills-container{
-    background-color: $light-blue;
-    padding-bottom: 100px;
+.skills-container {
+    overflow: hidden;
+    padding: 0 0 clamp(3rem, 6vw, 5rem);
+    background: var(--page-bg);
 }
 
-.skills-title{
+.skills-title {
     display: flex;
-    flex-direction: row;
-    justify-content: flex-start;
     align-items: center;
-    padding-left: 50px;
-    padding-right: 50px;
-    padding-bottom: 60px;
     gap: 1rem;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 clamp(1.25rem, 5vw, 4rem) 2.5rem;
 }
 
-.skills-title h1{
-    color: $white;
-    font-size: 64px;
+.skills-title img {
+    width: clamp(2rem, 4vw, 3rem);
+    height: auto;
+    margin: 0;
+    filter: brightness(0) invert(1);
+}
+
+.skills-title h1 {
+    margin: 0;
+    color: var(--page-text);
+    font-size: clamp(1.8rem, 4vw, 3rem);
 }
 
 .slide-container {
     display: flex;
     flex-direction: column;
+    gap: clamp(1rem, 3vw, 2rem);
     overflow: hidden;
-    gap: 5rem;
     white-space: nowrap;
+    mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
 }
 
-.slide-container img{
-    filter: grayscale(100%); 
-    transition: filter 0.3s ease; 
-}
-
-.slide-container img:hover{
-    filter: grayscale(0%); 
-}
-
-.slide-show1{
+.slide-show1,
+.slide-show2 {
     display: flex;
-    flex-direction: row;
-    gap: 3rem;
-    width: max-content;
     flex: 0 0 auto;
+    gap: clamp(1rem, 2.5vw, 2rem);
+    width: max-content;
+}
+
+.slide-show1 {
     animation: skillSlideRight 35s linear infinite;
 }
 
-.slide-show2{
-    display: flex;
-    flex-direction: row ;
-    gap: 3rem;
-    width: max-content;
-    flex: 0 0 auto;
+.slide-show2 {
     animation: skillSlideLeft 35s linear infinite;
 }
 
-.slide-show1 img, .slide-show2 img{
-    margin: 0;
-    width: 180px;
+.slide-show1 img,
+.slide-show2 img {
     flex: 0 0 auto;
+    width: clamp(5.5rem, 12vw, 9rem);
+    height: clamp(5.5rem, 9vw, 7rem);
+    margin: 0;
+    padding: clamp(0.9rem, 2vw, 1.4rem);
+    border: 1px solid var(--page-border);
+    border-radius: 1rem;
+    background: var(--page-bg-raised);
+    object-fit: contain;
+    transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.slide-show1 img:hover,
+.slide-show2 img:hover {
+    transform: translateY(-4px);
+    border-color: rgba(99, 213, 255, 0.48);
 }
 
 @keyframes skillSlideRight {
@@ -81,115 +93,23 @@
     }
 }
 
-@media screen and (max-width: $large) {
-    .skills-title h1{
-        font-size: 50px;
+@media screen and (max-width: $smedium) {
+    .skills-title {
+        padding-bottom: 1.75rem;
     }
 
-    .skills-title img{
-        width: 50px;
+    .slide-show1 img,
+    .slide-show2 img {
+        border-radius: 0.8rem;
     }
-
-    .slide-show1 img, .slide-show2 img{
-        width: 150px;
-    }
-
 }
 
-@media screen and (max-width: $slarge) {
-    .skills-container{
-        background-color: $light-blue;
-        padding-bottom: 70px;
+@media (prefers-reduced-motion: reduce) {
+    .slide-show1,
+    .slide-show2 {
+        flex-wrap: wrap;
+        justify-content: center;
+        width: 100%;
+        animation: none;
     }
-
-    .slide-container {
-        gap: 3rem;
-    }
-
-    .skills-title h1{
-        font-size: 46px;
-    }
-
-    .skills-title img{
-        width: 46px;
-    }
-
-    .slide-show1 img, .slide-show2 img{
-        width: 150px;
-    }
-
-}
-
-@media screen and (max-width: $medium) {
-    .skills-container{
-      background-color: $light-blue;
-      padding-bottom: 50px;
-    }
-    
-    .slide-container {
-        gap: 3rem;
-    }
-
-    .skills-title h1{
-      font-size: 42px;
-    }
-    
-    .skills-title img{
-      width: 42px;
-    }
-    
-    .slide-show1 img, .slide-show2 img{
-        width: 130px;
-      }
-      
-    }
-    @media screen and (max-width: $smedium) {
-      .skills-title h1{
-        font-size: 36px;
-      }
-    
-      .skills-title img{
-        width: 36px;  
-      }
-    
-    }
-    
-    @media screen and (max-width: $bsmall) {    
-      .skills-title{
-        padding-left: 30px;
-        padding-right: 30px;
-      }
-
-      .skills-title h1{
-        font-size: 26px;
-      }
-    
-      .skills-title img{
-        width: 26px;  
-      }
-      
-      .skills-container{
-        background-color: $light-blue;
-        padding-bottom: 50px;
-      }
-      
-      .slide-container {
-        gap: 2rem;
-    }
-
-    .slide-show1 img, .slide-show2 img{
-        width: 110px;
-    }
-
-}
-
-@media screen and (max-width: $small) {  
-    .skills-title h1{
-        font-size: 22px;
-    }
-
-    .skills-title img{
-        width: 22px;
-    }
-
 }

@@ -9,17 +9,17 @@ const Footer = () => {
         <footer>
             <div className="footer-container">
                 <div className="footer-text">
-                    <p>© 2027 JJI, All Right Reserved</p>
+                    <p>© {new Date().getFullYear()} Joshua Jevon Irawan</p>
                     <p>Created with ❤ by Joshua Jevon Irawan</p>
                 </div>
                 <div className="footer-social-media">
-                    <a href="https://www.linkedin.com/in/joshua-jevon-irawan/">
+                    <a href="https://www.linkedin.com/in/joshua-jevon-irawan/" aria-label="LinkedIn">
                         <img src={LinkedIn} alt="" />
                     </a>
-                    <a href="https://www.instagram.com/joshua.jevon/">
+                    <a href="https://www.instagram.com/joshua.jevon/" aria-label="Instagram">
                         <img src={Instagram} alt="" />
                     </a>
-                    <a href="https://github.com/joshuajevon">
+                    <a href="https://github.com/joshuajevon" aria-label="GitHub">
                         <img src={Github} alt="" />
                     </a>
                 </div>

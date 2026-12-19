@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React from 'react';
 import "../../styles/section/_landing.scss";
 import Profile from "../../assets/image/profile.svg"
 import Github from "../../assets/icon/Landing/github.svg"
@@ -9,11 +9,10 @@ import Button from "../../components/Button/Button.jsx"
 import Typed from 'react-typed'
 import cv from '../../assets/icon/Landing/cv.svg'
 import ParticlesBackground from '../../components/Particles/ParticleBackground';
-import { Fade, Bounce } from 'react-reveal';
+import { Bounce } from 'react-reveal';
 
-const Landing = () => {
-    return (
-        <section className="landing-page" id='landing'>
+const Landing = () => (
+        <section className="landing-page" id="landing">
             <div className="landing-background">
                 <ParticlesBackground/>
             </div>
@@ -21,62 +20,54 @@ const Landing = () => {
                 <div className="landing-top">
                     <Bounce top>
                         <div className="landing-profile">
-                            <img src={Profile} alt="" />
+                            <img src={Profile} alt="Illustration of Joshua Jevon" />
                         </div>
                     </Bounce>
-                    <div className="landing-decription">
-                        <div className="greetings">
-                            <h1>
-                                <Typed
-                                    strings={[
-                                    "Hello","Halo","Hola","Bonjour","你好!"  
-                                    ]}
-                                    typeSpeed={150}
-                                    backSpeed={100}
-                                    loop
-                                />
-                            </h1>
-                        </div>
+                    <div className="landing-description">
+                        <p className="landing-eyebrow">SOFTWARE ENGINEERING <span /> SYSTEM INTEGRATION</p>
                         <div className="landing-name">
-                            <h1>I'm Joshua Jevon</h1>
+                            <h1>I'm Joshua Jevon<span className="landing-name-accent">.</span></h1>
                         </div>
                         <div className="landing-job">
-                            <h1>
+                            <h2>
                                 <Typed
                                     strings={[
-                                        "IT Specialist<br>@PT Bank Central Asia (BCA)","Tech, Developer Enthusiast", "Software Engineer",
+                                        "IT Specialist",
+                                        "Software Engineer",
+                                        "Backend Developer",
                                     ]}
-                                    typeSpeed={150}
-                                    backSpeed={100}
+                                    typeSpeed={75}
+                                    backSpeed={45}
                                     loop
                                 />
-                            </h1>
+                            </h2>
                         </div>
-                        <div className="landing-social-media">
-                            <a target="__blank" href="https://www.linkedin.com/in/joshua-jevon-irawan/">
+                        <p className="landing-summary">
+                            I build dependable software, APIs, and integrations—connecting
+                            enterprise systems with practical automation.
+                        </p>
+                        <div className="landing-actions">
+                            <Button image={cv} text="View my CV" link="https://drive.google.com/file/d/1AkUA34dEdaTmZuPyXnD8nGEVV7bh095S/view?usp=sharing"/>
+                            <a className="landing-project-link" href="#projects">Explore projects <span aria-hidden="true">↘</span></a>
+                        </div>
+                        <div className="landing-social-media" aria-label="Social profiles">
+                            <a target="_blank" rel="noreferrer" aria-label="LinkedIn" href="https://www.linkedin.com/in/joshua-jevon-irawan/">
                                 <img src={Linkedin} alt="LinkedIn" />
                             </a>
-                            <a target="__blank" href="https://github.com/joshuajevon">
+                            <a target="_blank" rel="noreferrer" aria-label="GitHub" href="https://github.com/joshuajevon">
                                 <img src={Github} alt="Github" />
                             </a>
-                            <a target="__blank" href="https://www.instagram.com/joshua.jevon/">
+                            <a target="_blank" rel="noreferrer" aria-label="Instagram" href="https://www.instagram.com/joshua.jevon/">
                                 <img src={Instagram} alt="Instagram" />
                             </a>
-                            <a target="__blank" href="https://mail.google.com/mail/u/0/#inbox?compose=CllgCJNvMkXSrgPXMlKFxlLhZRMpCJDGxxmfMXDHmQhCzNhKxSNXPkmTbzgBDTkhQWNljwzZzPg">
+                            <a target="_blank" rel="noreferrer" aria-label="Email" href="mailto:joshuajevon05@gmail.com">
                                 <img src={Gmail} alt="Gmail" />
                             </a>
                         </div>
                     </div>
                 </div>
-                <Fade bottom top-distance="10%">
-                    <div className="landing-bottom">
-                        <Button image={cv} text="See My CV" link="https://drive.google.com/file/d/1AkUA34dEdaTmZuPyXnD8nGEVV7bh095S/view?usp=sharing"/>
-                        <p>For more details, please <br/> visit my linkedin...</p>
-                    </div>
-                </Fade>
             </div>  
         </section>
-    );
-};
+);
 
 export default Landing;

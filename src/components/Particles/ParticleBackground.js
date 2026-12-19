@@ -3,27 +3,21 @@ import Particles from "react-tsparticles";
 import { loadSlim } from "tsparticles-slim"; 
 const ParticlesBackground = () => {
 
-    const particlesInit = useCallback(async engine => {
-        console.log(engine);
+    const particlesInit = useCallback(async (engine) => {
         await loadSlim(engine);
-    }, []);
-
-    const particlesLoaded = useCallback(async container => {
-        await console.log(container);
     }, []);
     
     return(
         <Particles 
             id="tsparticles"
             init={particlesInit}
-            loaded={particlesLoaded}
             options={{
                 background: {
                     color: {
-                        value: "#EDF6FF",
+                        value: "#07111F",
                     },
                 },
-                fpsLimit: 120,
+                fpsLimit: 60,
                 interactivity: {
                     events: {
                         onClick: {
@@ -48,13 +42,13 @@ const ParticlesBackground = () => {
                 },
                 particles: {
                     color: {
-                        value: "#424242",
+                        value: "#63D5FF",
                     },
                     links: {
-                        color: "#424242",
+                        color: "#63D5FF",
                         distance: 150,
                         enable: true,
-                        opacity: 0.5,
+                        opacity: 0.16,
                         width: 1,
                     },
                     move: {
@@ -72,16 +66,16 @@ const ParticlesBackground = () => {
                             enable: true,
                             area: 800,
                         },
-                        value: 45,
+                        value: 34,
                     },
                     opacity: {
-                        value: 0.5,
+                        value: 0.38,
                     },
                     shape: {
                         type: "circle",
                     },
                     size: {
-                        value: { min: 1, max: 5 },
+                        value: { min: 1, max: 3 },
                     },
                 },
                 detectRetina: true,
