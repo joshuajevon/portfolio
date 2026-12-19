@@ -1,16 +1,18 @@
 {
   "files": {
-    "main.css": "/portfolio/static/css/main.ba188e6f.css",
-    "main.js": "/portfolio/static/js/main.08f6070b.js",
+    "main.css": "/portfolio/static/css/main.c79e5f52.css",
+    "main.js": "/portfolio/static/js/main.08d1687d.js",
     "static/js/787.1ed0c42c.chunk.js": "/portfolio/static/js/787.1ed0c42c.chunk.js",
     "static/media/bca1.png": "/portfolio/static/media/bca1.f88a163fd5d3e44edab2.png",
     "static/media/profile.svg": "/portfolio/static/media/profile.8d0b123b71ef6b832c67b86a0c966b2e.svg",
     "static/media/jos.svg": "/portfolio/static/media/jos.a1cc1dbac1f0421c60ff2e6b05c23bc8.svg",
     "static/media/Background-Project-Mobile.png": "/portfolio/static/media/Background-Project-Mobile.219e44b98aaf3422e8bb.png",
+    "static/media/bca4.jpeg": "/portfolio/static/media/bca4.280dd8d0437e9538b1a3.jpeg",
     "static/media/plb.png": "/portfolio/static/media/plb.68bcf62b0342f8a922ca.png",
     "static/media/boss.png": "/portfolio/static/media/boss.d8895fe92b01969771f8.png",
     "static/media/bncc.png": "/portfolio/static/media/bncc.a789e44d71014089f3b6.png",
     "static/media/bestiepanti.png": "/portfolio/static/media/bestiepanti.1070be10a8dcb85ce892.png",
+    "static/media/bca3.jpeg": "/portfolio/static/media/bca3.13a49322ff2b80cf4656.jpeg",
     "static/media/prae2.png": "/portfolio/static/media/prae2.32284fdcf00b4942f7cb.png",
     "static/media/prae.png": "/portfolio/static/media/prae.e710e2d892d4d1de3582.png",
     "static/media/tvkom.png": "/portfolio/static/media/tvkom.5711cf179ca68414bb3f.png",
@@ -63,12 +65,12 @@
     "static/media/Gmail.svg": "/portfolio/static/media/Gmail.64f587ce2da706bed19a7b4a07f8e9ab.svg",
     "static/media/Submit.svg": "/portfolio/static/media/Submit.5847735c1c16e8835556ca1d8740a094.svg",
     "static/media/skillsnprojects.svg": "/portfolio/static/media/skillsnprojects.f43d93887bc250d7ab78.svg",
-    "main.ba188e6f.css.map": "/portfolio/static/css/main.ba188e6f.css.map",
-    "main.08f6070b.js.map": "/portfolio/static/js/main.08f6070b.js.map",
+    "main.c79e5f52.css.map": "/portfolio/static/css/main.c79e5f52.css.map",
+    "main.08d1687d.js.map": "/portfolio/static/js/main.08d1687d.js.map",
     "787.1ed0c42c.chunk.js.map": "/portfolio/static/js/787.1ed0c42c.chunk.js.map"
   },
   "entrypoints": [
-    "static/css/main.ba188e6f.css",
-    "static/js/main.08f6070b.js"
+    "static/css/main.c79e5f52.css",
+    "static/js/main.08d1687d.js"
   ]
 }
