@@ -9,38 +9,60 @@ import Whatsapp from '../../assets/icon/Contact/Whatsapp.svg'
 import Submit from '../../assets/icon/Contact/Submit.svg'
 import {Zoom} from 'react-reveal'
 import emailjs from '@emailjs/browser';
+import { FaCheckCircle, FaExclamationCircle } from "react-icons/fa";
 
 const Contact = () => {
   const [isSubmitted, setIsSubmitted] = useState(false);
+  const [isSending, setIsSending] = useState(false);
   const [validationError, setValidationError] = useState("");
   const form = useRef();
 
-  const sendEmail = (e) => {
+  const sendEmail = async (e) => {
     e.preventDefault();
 
-    const name = form.current.user_name.value;
-    const email = form.current.user_email.value;
-    const subject = form.current.user_subject.value;
-    const message = form.current.message.value;
+    const formElement = form.current;
+    if (!formElement) {
+      setValidationError("The contact form is unavailable. Please try again.");
+      return;
+    }
+
+    const name = formElement.user_name.value.trim();
+    const email = formElement.user_email.value.trim();
+    const subject = formElement.user_subject.value.trim();
+    const message = formElement.message.value.trim();
     
     if (!name || !email || !subject || !message) {
       setValidationError("Please fill in all the required fields.");
       return;
     }
 
-    emailjs
-      .sendForm('service_uk80l2n', 'template_w0rfqws', form.current, 'oLwY0UJ4c8o3Dom4v')
-      .then(
-        (result) => {
-          console.log(result.text);
-          console.log("message sent");
-          setIsSubmitted(true); 
-          setValidationError("");
-        },
-        (error) => {
-          console.log(error.text);
-        }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      setValidationError("Please enter a valid email address.");
+      return;
+    }
+
+    setIsSending(true);
+    setValidationError("");
+
+    try {
+      await emailjs.sendForm(
+        'service_jsy4adp',
+        'template_w0rfqws',
+        formElement,
+        'oLwY0UJ4c8o3Dom4v'
       );
+      setIsSubmitted(true);
+    } catch (error) {
+      console.error("EmailJS failed to send the contact message:", error);
+      const errorDetails = error?.text || error?.message;
+      setValidationError(
+        errorDetails
+          ? `Unable to send your message: ${errorDetails}`
+          : "Unable to send your message. Please try again or email me directly."
+      );
+    } finally {
+      setIsSending(false);
+    }
   };
 
   return(
@@ -53,7 +75,7 @@ const Contact = () => {
         <Zoom bottom>
           <div className="contact-card">
             <div className="contact-left">
-              <p>Let's collaborate, share ideas,<br/> and make a positive impact<br/> together. I can't wait to hear<br/> from you and see where our<br/> journey leads.</p>
+              <p>Let's collaborate, share ideas, and make a positive impact together. I can't wait to hear from you and see where our journey leads.</p>
               <div className="social-media">
                 <div className="list-social-media">
                   <img src={Whatsapp} alt="" />
@@ -71,43 +93,60 @@ const Contact = () => {
             </div>
             <div className="contact-right">
               {isSubmitted ? (
-                <div className="success-message">Message sent successfully!</div>
+                <div className="contact-status contact-status-success" role="status" aria-live="polite">
+                  <FaCheckCircle className="contact-status-icon" aria-hidden="true" />
+                  <div>
+                    <h2>Message sent!</h2>
+                    <p>Thanks for reaching out. I'll get back to you soon.</p>
+                  </div>
+                </div>
                   ) : (
                     <form ref={form} onSubmit={sendEmail} className="contact-form">
-                      <h1>Feel Free to Contact Me</h1>
+                      <h2>Feel Free to Contact Me</h2>
 
                       <div className="contact-input">
                         
                         <Input.TextField 
                         inputSize={'large'}
-                        fontSize={'24px'}
+                        fontSize={'18px'}
                         textPlaceholder={'Name'}
+                        required
                         name="user_name"/>
 
                         <Input.TextField 
                         inputSize={'large'}
-                        fontSize={'24px'}
+                        fontSize={'18px'}
                         textPlaceholder={'Email'}
+                        required
                         name="user_email"/>
 
                         <Input.TextField 
                         inputSize={'large'}
-                        fontSize={'24px'}
+                        fontSize={'18px'}
                         textPlaceholder={'Subject'}
+                        required
                         name="user_subject"/>
 
                         <Input.TextField 
                         inputSize={'large'}
-                        fontSize={'24px'}
+                        fontSize={'18px'}
                         textPlaceholder={'Message'}
+                        required
                         name="message"/>
                       </div>
 
                       {validationError && (
-                        <div className="validation-error">{validationError}</div>
+                        <div className="contact-status contact-status-error" role="alert" aria-live="assertive">
+                          <FaExclamationCircle className="contact-status-icon" aria-hidden="true" />
+                          <p>{validationError}</p>
+                        </div>
                       )}
 
-                      <Button text='Submit' image={Submit}/>
+                      <Button
+                        text={isSending ? 'Sending...' : 'Submit'}
+                        image={Submit}
+                        disabled={isSending}
+                      />
                     </form>
                   )}
             </div>
