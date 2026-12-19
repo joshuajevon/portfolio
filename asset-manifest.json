@@ -1,7 +1,7 @@
 {
   "files": {
-    "main.css": "/portfolio/static/css/main.c79e5f52.css",
-    "main.js": "/portfolio/static/js/main.08d1687d.js",
+    "main.css": "/portfolio/static/css/main.6db0bf9e.css",
+    "main.js": "/portfolio/static/js/main.8ade2f5b.js",
     "static/js/787.1ed0c42c.chunk.js": "/portfolio/static/js/787.1ed0c42c.chunk.js",
     "static/media/bca1.png": "/portfolio/static/media/bca1.f88a163fd5d3e44edab2.png",
     "static/media/profile.svg": "/portfolio/static/media/profile.8d0b123b71ef6b832c67b86a0c966b2e.svg",
@@ -65,12 +65,12 @@
     "static/media/Gmail.svg": "/portfolio/static/media/Gmail.64f587ce2da706bed19a7b4a07f8e9ab.svg",
     "static/media/Submit.svg": "/portfolio/static/media/Submit.5847735c1c16e8835556ca1d8740a094.svg",
     "static/media/skillsnprojects.svg": "/portfolio/static/media/skillsnprojects.f43d93887bc250d7ab78.svg",
-    "main.c79e5f52.css.map": "/portfolio/static/css/main.c79e5f52.css.map",
-    "main.08d1687d.js.map": "/portfolio/static/js/main.08d1687d.js.map",
+    "main.6db0bf9e.css.map": "/portfolio/static/css/main.6db0bf9e.css.map",
+    "main.8ade2f5b.js.map": "/portfolio/static/js/main.8ade2f5b.js.map",
     "787.1ed0c42c.chunk.js.map": "/portfolio/static/js/787.1ed0c42c.chunk.js.map"
   },
   "entrypoints": [
-    "static/css/main.c79e5f52.css",
-    "static/js/main.08d1687d.js"
+    "static/css/main.6db0bf9e.css",
+    "static/js/main.8ade2f5b.js"
   ]
 }
