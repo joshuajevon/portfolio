@@ -1,19 +1,18 @@
 import React, { useState, useRef } from "react";
 import "../../styles/section/_contact.scss";
-import {Input} from 'technotic';
 import Button from "../../components/Button/Button.jsx"
-import contactIcon from '../../assets/icon/Contact/Contact.svg'
-import Gmail from '../../assets/icon/Contact/Gmail.svg'
-import Whatsapp from '../../assets/icon/Contact/Whatsapp.svg'
-import Submit from '../../assets/icon/Contact/Submit.svg'
-import {Zoom} from 'react-reveal'
+import contactIcon from "../../assets/icon/Contact/Contact.svg"
+import Gmail from "../../assets/icon/Contact/Gmail.svg"
+import Whatsapp from "../../assets/icon/Contact/Whatsapp.svg"
+import Submit from "../../assets/icon/Contact/Submit.svg"
+import { Zoom } from "react-reveal"
 import emailjs from '@emailjs/browser';
 import { FaCheckCircle, FaExclamationCircle } from "react-icons/fa";
 
 const Contact = () => {
   const [isSubmitted, setIsSubmitted] = useState(false);
   const [isSending, setIsSending] = useState(false);
-  const [validationError, setValidationError] = useState("");
+  const [submitError, setSubmitError] = useState("");
   const form = useRef();
 
   const sendEmail = async (e) => {
@@ -21,27 +20,16 @@ const Contact = () => {
 
     const formElement = form.current;
     if (!formElement) {
-      setValidationError("The contact form is unavailable. Please try again.");
+      setSubmitError("The form is unavailable. Please try again.");
       return;
     }
 
-    const name = formElement.user_name.value.trim();
-    const email = formElement.user_email.value.trim();
-    const subject = formElement.user_subject.value.trim();
-    const message = formElement.message.value.trim();
-    
-    if (!name || !email || !subject || !message) {
-      setValidationError("Please fill in all the required fields.");
-      return;
-    }
-
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-      setValidationError("Please enter a valid email address.");
+    if (!formElement.reportValidity()) {
       return;
     }
 
     setIsSending(true);
-    setValidationError("");
+    setSubmitError("");
 
     try {
       await emailjs.sendForm(
@@ -54,7 +42,7 @@ const Contact = () => {
     } catch (error) {
       console.error("EmailJS failed to send the contact message:", error);
       const errorDetails = error?.text || error?.message;
-      setValidationError(
+      setSubmitError(
         errorDetails
           ? `Unable to send your message: ${errorDetails}`
           : "Unable to send your message. Please try again or email me directly."
@@ -73,20 +61,28 @@ const Contact = () => {
         </div>
         <Zoom bottom>
           <div className="contact-card">
-            <div className="contact-left">
-              <p>Let's collaborate, share ideas, and make a positive impact together. I can't wait to hear from you and see where our journey leads.</p>
-              <div className="social-media">
-                <div className="list-social-media">
+            <aside className="contact-intro" aria-label="Contact details">
+              <span className="contact-kicker">LET'S CONNECT</span>
+              <h2>Have a project in mind?</h2>
+              <p>Let's share ideas and create something meaningful together. Send me a message and I'll get back to you soon.</p>
+              <div className="contact-details">
+                <a className="contact-detail" href="https://wa.me/6282138476269" target="_blank" rel="noreferrer">
                   <img src={Whatsapp} alt="" />
-                  <p>082138476269</p>
-                </div>
-                <div className="list-social-media">
+                  <span>
+                    <small>WhatsApp</small>
+                    <strong>+62 821-3847-6269</strong>
+                  </span>
+                </a>
+                <a className="contact-detail" href="mailto:joshuajevon05@gmail.com">
                   <img src={Gmail} alt="" />
-                  <p>joshuajevon05@gmail.com</p>
-                </div>
+                  <span>
+                    <small>Email</small>
+                    <strong>joshuajevon05@gmail.com</strong>
+                  </span>
+                </a>
               </div>
-            </div>
-            <div className="contact-right">
+            </aside>
+            <div className="contact-form-panel">
               {isSubmitted ? (
                 <div className="contact-status contact-status-success" role="status" aria-live="polite">
                   <FaCheckCircle className="contact-status-icon" aria-hidden="true" />
@@ -95,55 +91,69 @@ const Contact = () => {
                     <p>Thanks for reaching out. I'll get back to you soon.</p>
                   </div>
                 </div>
-                  ) : (
-                    <form ref={form} onSubmit={sendEmail} className="contact-form">
-                      <h2>Feel Free to Contact Me</h2>
+              ) : (
+                <form ref={form} onSubmit={sendEmail} className="contact-form">
+                  <div className="contact-form-heading">
+                    <span className="contact-kicker">YOUR MESSAGE</span>
+                    <h2>Tell me what you're working on</h2>
+                    <p>I'll reply as soon as I can.</p>
+                  </div>
 
-                      <div className="contact-input">
-                        
-                        <Input.TextField 
-                        inputSize={'large'}
-                        fontSize={'18px'}
-                        textPlaceholder={'Name'}
+                  <div className="contact-fields">
+                    <label className="contact-field">
+                      <span>Name</span>
+                      <input
+                        type="text"
+                        name="user_name"
+                        autoComplete="name"
+                        placeholder="Your name"
                         required
-                        name="user_name"/>
-
-                        <Input.TextField 
-                        inputSize={'large'}
-                        fontSize={'18px'}
-                        textPlaceholder={'Email'}
-                        required
-                        name="user_email"/>
-
-                        <Input.TextField 
-                        inputSize={'large'}
-                        fontSize={'18px'}
-                        textPlaceholder={'Subject'}
-                        required
-                        name="user_subject"/>
-
-                        <Input.TextField 
-                        inputSize={'large'}
-                        fontSize={'18px'}
-                        textPlaceholder={'Message'}
-                        required
-                        name="message"/>
-                      </div>
-
-                      {validationError && (
-                        <div className="contact-status contact-status-error" role="alert" aria-live="assertive">
-                          <FaExclamationCircle className="contact-status-icon" aria-hidden="true" />
-                          <p>{validationError}</p>
-                        </div>
-                      )}
-
-                      <Button
-                        text={isSending ? 'Sending...' : 'Submit'}
-                        image={Submit}
-                        disabled={isSending}
                       />
-                    </form>
+                    </label>
+                    <label className="contact-field">
+                      <span>Email</span>
+                      <input
+                        type="email"
+                        name="user_email"
+                        autoComplete="email"
+                        placeholder="you@example.com"
+                        required
+                      />
+                    </label>
+                    <label className="contact-field">
+                      <span>Subject</span>
+                      <input
+                        type="text"
+                        name="user_subject"
+                        placeholder="What would you like to discuss?"
+                        required
+                      />
+                    </label>
+                    <label className="contact-field">
+                      <span>Message</span>
+                      <textarea
+                        name="message"
+                        rows="4"
+                        placeholder="A few details about your project..."
+                        required
+                      />
+                    </label>
+                  </div>
+
+                  {submitError && (
+                    <div className="contact-status contact-status-error" role="alert" aria-live="assertive">
+                      <FaExclamationCircle className="contact-status-icon" aria-hidden="true" />
+                      <p>{submitError}</p>
+                    </div>
                   )}
+
+                  <Button
+                    text={isSending ? "Sending..." : "Send message"}
+                    image={Submit}
+                    disabled={isSending}
+                  />
+                </form>
+              )}
             </div>
           </div>
         </Zoom>
