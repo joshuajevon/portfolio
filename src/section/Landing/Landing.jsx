@@ -5,7 +5,6 @@ import Github from "../../assets/icon/Landing/github.svg"
 import Gmail from "../../assets/icon/Landing/gmail.svg"
 import Instagram from "../../assets/icon/Landing/instagram.svg"
 import Linkedin from "../../assets/icon/Landing/linkedin.svg"
-import Twitter from "../../assets/icon/Landing/twitter.svg"
 import Button from "../../components/Button/Button.jsx"
 import Typed from 'react-typed'
 import cv from '../../assets/icon/Landing/cv.svg'
@@ -45,7 +44,7 @@ const Landing = () => {
                             <h1>
                                 <Typed
                                     strings={[
-                                        "IT Specialist<br>@PT Bank Central Asia (BCA)","Tech, Developer Enthusiast"
+                                        "IT Specialist<br>@PT Bank Central Asia (BCA)","Tech, Developer Enthusiast", "Software Engineer",
                                     ]}
                                     typeSpeed={150}
                                     backSpeed={100}
@@ -62,9 +61,6 @@ const Landing = () => {
                             </a>
                             <a target="__blank" href="https://www.instagram.com/joshua.jevon/">
                                 <img src={Instagram} alt="Instagram" />
-                            </a>
-                            <a target="__blank" href="https://twitter.com/JoshuaJevon">
-                                <img src={Twitter} alt="Twitter" />
                             </a>
                             <a target="__blank" href="https://mail.google.com/mail/u/0/#inbox?compose=CllgCJNvMkXSrgPXMlKFxlLhZRMpCJDGxxmfMXDHmQhCzNhKxSNXPkmTbzgBDTkhQWNljwzZzPg">
                                 <img src={Gmail} alt="Gmail" />

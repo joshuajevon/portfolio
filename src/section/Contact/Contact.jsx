@@ -4,7 +4,6 @@ import {Input} from 'technotic';
 import Button from "../../components/Button/Button.jsx"
 import contactIcon from '../../assets/icon/Contact/Contact.svg'
 import Gmail from '../../assets/icon/Contact/Gmail.svg'
-import Line from '../../assets/icon/Contact/Line.svg'
 import Whatsapp from '../../assets/icon/Contact/Whatsapp.svg'
 import Submit from '../../assets/icon/Contact/Submit.svg'
 import {Zoom} from 'react-reveal'
@@ -80,10 +79,6 @@ const Contact = () => {
                 <div className="list-social-media">
                   <img src={Whatsapp} alt="" />
                   <p>082138476269</p>
-                </div>
-                <div className="list-social-media">
-                  <img src={Line} alt="" />
-                  <p>joshuajevon</p>
                 </div>
                 <div className="list-social-media">
                   <img src={Gmail} alt="" />

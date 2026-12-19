@@ -2,15 +2,24 @@
 @import '/src/styles/responsive/responsive';
 
 nav{
+    box-sizing: border-box;
     display: flex;
     align-items: center;
     justify-content: space-between;
     background-color: #ffffffd8;
-    padding: 10px 50px;
+    min-height: 56px;
+    padding: 6px clamp(16px, 3vw, 40px);
     box-shadow: 0px 4px 4px #4242422e;
     position: fixed;
     width: 100%;
     z-index: 10;
+}
+
+nav > a img {
+    display: block;
+    width: clamp(32px, 3vw, 42px);
+    height: auto;
+    margin: 0;
 }
 
 #navbar{
@@ -22,14 +31,14 @@ nav{
 
 #navbar li{
     list-style: none;
-    padding: 0 20px;
+    padding: 0 12px;
     position: relative;
 }
 
 #navbar li a{
     text-decoration: none;
     color: $black;
-    font-size: 20px;
+    font-size: clamp(14px, 1.1vw, 17px);
     font-weight: 600;
     transition: 0.2s ease-in-out;
 }
@@ -58,6 +67,7 @@ nav{
 
 #mobile i{
     color: $black;
+    font-size: 18px;
 }
 
 .hidden {
@@ -72,20 +82,30 @@ nav{
 
 
 @media screen and (max-width: $medium) {
+    nav {
+        min-height: 54px;
+        padding: 6px 20px;
+    }
+
+    nav > a img {
+        width: 34px;
+    }
+
     #navbar{
         display: flex;
         flex-direction: column;
         align-items: flex-start;
         justify-content: flex-start;
         position: fixed;
-        top:62px;
-        right: -300px;
-        width: 300px;
-        height: 100vh;
+        top: 54px;
+        right: min(-18rem, -85vw);
+        box-sizing: border-box;
+        width: min(18rem, 85vw);
+        height: calc(100vh - 54px);
         background-color: #ffffffd8;
         z-index: 10;
         box-shadow: 0px 4px 4px 0px #00000048;
-        padding: 40px 0 0 10px;
+        padding: 28px 20px;
         transition: 0.3s ease-in-out;
     }
 
@@ -94,7 +114,12 @@ nav{
     }
 
     #navbar li {
-        margin-bottom: 25px;
+        margin-bottom: 18px;
+        padding: 0;
+    }
+
+    #navbar li a {
+        font-size: 16px;
     }
 
     #mobile{
@@ -102,7 +127,7 @@ nav{
     }
 
     #mobile i{
-        font-size: 20px;
+        font-size: 18px;
         cursor: pointer;
     }
 
@@ -110,25 +135,46 @@ nav{
 }
 
 @media screen and (max-width: $smedium) {
-    #navbar{
-        top: 58px;
+    nav {
+        min-height: 52px;
+    }
+
+    #navbar {
+        top: 52px;
+        height: calc(100vh - 52px);
     }
 }
 
 @media screen and (max-width: $bsmall) {
-    #navbar{
-        width: 200px;
-        top: 58px;
+    nav {
+        min-height: 48px;
+        padding: 5px 16px;
     }
 
-    #navbar li a{
+    nav > a img {
+        width: 30px;
+    }
+
+    #navbar {
+        top: 48px;
+        height: calc(100vh - 48px);
+        width: min(16rem, 88vw);
+    }
+
+    #navbar li a {
         font-size: 15px;
     }
 }
 
 @media screen and (max-width: $small) {
-    #navbar{
-        top:53px;
+    nav {
+        min-height: 46px;
+        padding: 4px 14px;
+    }
+
+    #navbar {
+        top: 46px;
+        height: calc(100vh - 46px);
     }
 
 }
