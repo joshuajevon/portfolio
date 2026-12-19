@@ -24,7 +24,7 @@ const Landing = () => (
                         </div>
                     </Bounce>
                     <div className="landing-description">
-                        <p className="landing-eyebrow">SOFTWARE ENGINEERING <span /> SYSTEM INTEGRATION</p>
+                        <p className="landing-eyebrow">SOFTWARE ENGINEERING <span /> DEVOPS ENGINEERING</p>
                         <div className="landing-name">
                             <h1>I'm Joshua Jevon Irawan<span className="landing-name-accent">.</span></h1>
                         </div>

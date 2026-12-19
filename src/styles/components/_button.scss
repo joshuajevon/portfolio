@@ -12,7 +12,7 @@
     border-radius: 0.85rem;
     background: var(--page-accent);
     box-shadow: 0 0.6rem 1.6rem rgba(51, 166, 218, 0.16);
-    color: #07111F;
+    color: #000;
     cursor: pointer;
     font: inherit;
     font-size: 0.92rem;
@@ -44,6 +44,7 @@
     height: 1rem;
     margin: 0;
     object-fit: contain;
+    filter: brightness(0);
 }
 
 @media (prefers-reduced-motion: reduce) {
