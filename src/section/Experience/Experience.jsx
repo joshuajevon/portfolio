@@ -12,6 +12,8 @@ import { EffectCoverflow, Pagination, Navigation } from "swiper/modules";
 
 import bcaExp from "../../assets/image/experience/bca1.png"
 import bcaExp2 from "../../assets/image/experience/bca2.jpg"
+import bcaExp3 from "../../assets/image/experience/bca3.jpeg"
+import bcaExp4 from "../../assets/image/experience/bca4.jpeg"
 import bnccExp from "../../assets/image/experience/bncc.png"
 import bnccExp2 from "../../assets/image/experience/bncc2.jpg"
 import tvkomExp from "../../assets/image/experience/tvkom.png"
@@ -51,6 +53,22 @@ const Experience = () => {
                             modules={[EffectCoverflow, Pagination, Navigation]}
                             className="swiper-container"
                         >
+                            <SwiperSlide>
+                                <div className="experience-image">
+                                    <img src={bcaExp3} alt="" />
+                                    <div className="experience-caption">
+                                        <h3>PT. Bank Central Asia TBK (BCA)</h3>
+                                        <h4>IT Specialist | Software Engineer</h4>
+                                    </div>
+                                </div>
+                                <div className="experience-image">
+                                    <img src={bcaExp4} alt="" />
+                                    <div className="experience-caption">
+                                        <h3>PT. Bank Central Asia TBK (BCA)</h3>
+                                        <h4>Sep 2025 - Present</h4>
+                                    </div>
+                                </div>
+                            </SwiperSlide>
                             <SwiperSlide>
                                 <div className="experience-image">
                                     <img src={bcaExp2} alt="" />
