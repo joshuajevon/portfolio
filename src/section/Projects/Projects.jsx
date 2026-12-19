@@ -1,8 +1,6 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import "../../styles/section/_projects.scss";
 import ProjectsIcon from "../../assets/icon/Projects/projects.svg"
-import ViewIcon from '../../assets/icon/Projects/view.svg'
-import GithubIcon from '../../assets/icon/Projects/github.svg'
 import Technoscape from '../../assets/image/projects/technoscape.png'
 import Technotic from '../../assets/image/projects/technotic.png'
 import AsetAset from '../../assets/image/projects/asetaset.png'
@@ -13,9 +11,7 @@ import Leap from '../../assets/image/projects/leap.png'
 import Bca from '../../assets/image/projects/boss.png'
 import Shell from '../../assets/image/projects/shell.png'
 import {Fade} from 'react-reveal'
-
-import { Card } from 'antd';
-const { Meta } = Card;
+import { FaExternalLinkAlt, FaGithub } from "react-icons/fa";
 
 const projectsData = [
   {
@@ -86,10 +82,21 @@ const projectsData = [
 ];
 
 const Projects = () => {
-    const [visibleProjects, setVisibleProjects] = useState(4); 
+    const [visibleProjects, setVisibleProjects] = useState(6);
+    const [isMobile, setIsMobile] = useState(() =>
+        window.matchMedia("(max-width: 768px)").matches
+    );
+
+    useEffect(() => {
+        const mobileQuery = window.matchMedia("(max-width: 768px)");
+        const updateViewport = (event) => setIsMobile(event.matches);
+
+        mobileQuery.addEventListener("change", updateViewport);
+        return () => mobileQuery.removeEventListener("change", updateViewport);
+    }, []);
 
     const loadMore = () => {
-        setVisibleProjects((prev) => Math.min(prev + 2, projectsData.length));
+        setVisibleProjects((prev) => Math.min(prev + 3, projectsData.length));
     };
 
     return(
@@ -100,40 +107,60 @@ const Projects = () => {
                     <h1>My Projects</h1>
                 </div>
                 <div className="projects-content">
-                    <div className="projects-row">
-                        {projectsData.slice(0, visibleProjects).map((project, index) => (
-                            <Fade bottom>
-                            <Card className="card" hoverable style={{ width: "350px", fontFamily: "Poppins" }}
-                                cover={<img style={{ width: "350px" }} alt={project.title} src={project.imgSrc} />}
-                                actions={[
-                                    <div className="card-image">
-                                        {project.linkView && (
-                                            <a target="_blank" href={project.linkView}>
-                                                <img src={ViewIcon} alt="View" />
-                                            </a>
-                                        )}
-                                        {project.linkGithub && (
-                                            <a target="_blank" href={project.linkGithub}>
-                                                <img src={GithubIcon} alt="GitHub" />
-                                            </a>
-                                        )}
+                    <div className="projects-row" id="projects-list">
+                        {(isMobile ? projectsData : projectsData.slice(0, visibleProjects)).map((project) => (
+                            <Fade bottom key={project.title}>
+                                <article className="project-card">
+                                    <div className="project-card-image">
+                                        <img src={project.imgSrc} alt={project.title} />
+                                        <div className="project-actions">
+                                            {project.linkView && (
+                                                <a
+                                                    href={project.linkView}
+                                                    target="_blank"
+                                                    rel="noreferrer"
+                                                    aria-label={`View ${project.title}`}
+                                                >
+                                                    <FaExternalLinkAlt aria-hidden="true" />
+                                                </a>
+                                            )}
+                                            {project.linkGithub && (
+                                                <a
+                                                    href={project.linkGithub}
+                                                    target="_blank"
+                                                    rel="noreferrer"
+                                                    aria-label={`${project.title} on GitHub`}
+                                                >
+                                                    <FaGithub aria-hidden="true" />
+                                                </a>
+                                            )}
+                                        </div>
                                         {!project.linkView && !project.linkGithub && (
-                                            <a target="_blank" aria-disabled>
-                                                <b>Confidential</b>
-                                            </a>
+                                            <span className="project-private-badge">Confidential</span>
                                         )}
                                     </div>
-                                ]}>
-                                <Card.Meta title={project.title} description={project.description} />
-                                <div className="tech">
-                                    {project.tech.map((item, i) => <div className="list-tech" key={i}>{item}</div>)}
-                                </div>
-                            </Card>
+                                    <div className="project-card-content">
+                                        <h2>{project.title}</h2>
+                                        <p>{project.description}</p>
+                                        <ul className="project-tech" aria-label="Technologies used">
+                                            {project.tech.map((item) => (
+                                                <li key={item}>{item}</li>
+                                            ))}
+                                        </ul>
+                                    </div>
+                                </article>
                             </Fade>
                         ))}
                     </div>
-                    {visibleProjects < projectsData.length && (
-                        <button onClick={loadMore} className="load-more-btn">Load More...</button>
+                    {!isMobile && visibleProjects < projectsData.length && (
+                        <button
+                            onClick={loadMore}
+                            className="load-more-btn"
+                            aria-expanded={visibleProjects > 6}
+                            aria-controls="projects-list"
+                        >
+                            Show more projects
+                        </button>
                     )}
                 </div>
             </div>

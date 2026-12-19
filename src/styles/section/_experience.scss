@@ -267,9 +267,17 @@ body {
         height: 54rem !important;
         width: 100% !important;
     }
+    .swiper-slide {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        box-sizing: border-box;
+        width: min(30rem, calc(100% - 2rem)) !important;
+    }
     .experience-image {
-        width: 30rem !important;
+        width: 100% !important;
         height: 22rem !important;
+        margin: 0.75rem auto;
     }
     .swiper-slide h3{
         font-size: 20px;
@@ -294,8 +302,11 @@ body {
         width: 100% !important;
     }
     .experience-image {
-        width: 24rem !important;
+        width: 100% !important;
         height: 18rem !important;
+    }
+    .swiper-slide {
+        width: min(24rem, calc(100% - 2rem)) !important;
     }
     .swiper-slide h3{
         font-size: 17px;
@@ -329,8 +340,11 @@ body {
         width: 100% !important;
     }
     .experience-image {
-        width: 22rem !important;
+        width: 100% !important;
         height: 16rem !important;
+    }
+    .swiper-slide {
+        width: min(22rem, calc(100% - 2rem)) !important;
     }
     .swiper-slide h3{
         font-size: 15px;
@@ -355,8 +369,11 @@ body {
         width: 100% !important;
     }
     .experience-image {
-        width: 20rem !important;
+        width: 100% !important;
         height: 16rem !important;
+    }
+    .swiper-slide {
+        width: min(20rem, calc(100% - 2rem)) !important;
     }
     .swiper-slide h3{
         font-size: 15px;
